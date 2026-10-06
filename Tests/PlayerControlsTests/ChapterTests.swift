@@ -68,7 +68,8 @@ struct ChapterTests {
     @Test("Tick marks skip the start and anything past the end")
     func ticks() {
         let ticks = chapters.tickProgress(duration: 2_000)
-        #expect(ticks == [115.0 / 2_000, 680.0 / 2_000, 1_430.0 / 2_000])
+        let expected: [Double] = [0.0575, 0.34, 0.715]
+        #expect(ticks == expected)
         let short = chapters.tickProgress(duration: 1_000)
         #expect(short.count == 2)
         #expect(chapters.tickProgress(duration: 0).isEmpty)
