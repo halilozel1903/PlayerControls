@@ -71,13 +71,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Build
-        run: swift build
+        # PlayerControls has no macOS version, so `swift build` on the host can't compile it.
+        run: |
+          xcodebuild build -scheme PlayerControls -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO | tail -n 5
+        shell: bash
 
   screenshots:
     name: README screenshots
     if: github.event_name != 'pull_request'
     needs: [test, example]
     runs-on: xcode-27
+    timeout-minutes: 45
     permissions:
       contents: write
     steps:
