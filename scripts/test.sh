@@ -8,7 +8,7 @@ set -euo pipefail
 limit() { perl -e 'alarm shift; exec @ARGV or die "$!"' "$@"; }
 xcrun() {
   if [ "${1:-}" != simctl ]; then command xcrun "$@"; return; fi
-  if [ "${2:-}" != bootstatus ]; then limit 180 /usr/bin/xcrun "$@"; return; fi
+  if [ "${2:-}" != bootstatus ]; then limit 300 /usr/bin/xcrun "$@"; return; fi
   echo "$(date +%T) waiting for the simulator to boot" >&2
   limit 420 /usr/bin/xcrun "$@" && return
   echo "$(date +%T) the simulator did not boot in time, starting it again" >&2
